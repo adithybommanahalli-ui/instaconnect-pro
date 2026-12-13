@@ -1,6 +1,6 @@
 # GMinsta — Share moments, beautifully
 
-GMinsta is a premium social media app for sharing photos, following creators, chatting in real-time, and discovering content via hashtags. Built with React + TypeScript on the frontend, with two interchangeable backend options: **Supabase (Lovable Cloud)** for the hosted preview, and a **self-hosted Express + MongoDB + Socket.io** server for local development.
+GMinsta is a React and TypeScript app for sharing photos, following creators, exchanging messages and discovering posts through hashtags. The current feed and authentication provider use the Express API, with MongoDB for storage and Socket.io for real-time messages.
 
 ## ✨ Features
 
@@ -23,9 +23,8 @@ GMinsta is a premium social media app for sharing photos, following creators, ch
 - React Router
 - Recharts, Embla Carousel, Sonner (toasts)
 
-**Backend (choose one)**
-1. **Lovable Cloud / Supabase** — Postgres with RLS, Auth, Storage, Realtime (see `supabase/`)
-2. **Local Express server** — Node.js, Express, MongoDB (Mongoose), JWT auth, Socket.io (see `server/`)
+**Backend**
+- **Express server** — Node.js, Express, MongoDB (Mongoose), JWT auth, Socket.io (see `server/`)
 
 ## 📁 Project Structure
 
@@ -61,7 +60,7 @@ The app runs at `http://localhost:8080`.
 
 ### Environment variables
 
-By default the frontend is configured to use Lovable Cloud / Supabase (see `.env`). To use the local Express backend instead, set:
+The [API client](src/lib/api.ts) defaults to `http://localhost:5000`. Start the Express server in a second terminal for sign-in and feed requests. To change the API address, set `VITE_API_URL` in `.env.local` at the repository root and restart Vite.
 
 ```
 VITE_API_URL=http://localhost:5000
@@ -80,7 +79,9 @@ This starts the API + WebSocket server at `http://localhost:5000`. See [`server/
 
 Requires a local MongoDB instance (default URI: `mongodb://127.0.0.1:27017/gminsta`).
 
-## 🗄️ Supabase Setup
+## 🗄️ Supabase files
+
+The repository also includes a Supabase client and schema. The [authentication provider](src/providers/AuthProvider.tsx) and [feed](src/pages/Feed.tsx) call the Express client. Switching them to Supabase would require changes to those integrations.
 
 The `supabase/migrations` folder contains the full schema (profiles, posts, likes, comments, follows, messages, notifications) with Row Level Security policies and storage buckets for post images and avatars. Apply migrations via the Supabase CLI or Lovable Cloud's built-in database tooling.
 
@@ -108,4 +109,8 @@ Uses Vitest + Testing Library with jsdom.
 
 This project is for educational/portfolio purposes.
 
-Aditya Basavaraj | CSE Department | GM University Davangere
+CSE Department · GM University Davangere
+
+## Author
+
+Aditya Basavaraj
