@@ -2,6 +2,12 @@
 
 GMinsta is a React and TypeScript app for sharing photos, following creators, exchanging messages and discovering posts through hashtags. The current feed and authentication provider use the Express API, with MongoDB for storage and Socket.io for real-time messages.
 
+## Illustrated walkthrough
+
+[![Follow a photo from upload to discovery](docs/walkthrough.gif)](https://raw.githubusercontent.com/adithybommanahalli-ui/instaconnect-pro/main/docs/walkthrough.mp4)
+
+[Download the 12-second video with sound (MP4)](https://raw.githubusercontent.com/adithybommanahalli-ui/instaconnect-pro/main/docs/walkthrough.mp4)
+
 ## ✨ Features
 
 - 🔐 Email/password authentication
